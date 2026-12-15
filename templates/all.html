@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>My virtual lovies</title>
+</head>
+<body class="page">
+    <div class="toolbar">
+        <form action="" method="get" class="search-form">
+            <input value="{{ request.GET.q|default:'' }}" type="text" name="q" placeholder="Search your friend..." class="search-input">
+            <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+        <a href="{% url 'create_friend' %}" class="btn btn--primary">Add new friend</a>
+    </div>
+
+    <h1 class="page-title">List of virtual whimsical creatures</h1>
+
+    <div class="friends-grid">
+        {% for f in friends %}
+            <div class="friend-card">
+                {% if f.picture %}
+                    <img src="{{ f.picture.url }}" alt="{{ f.nickname }}" class="friend-card__img">
+                {% else %}
+                    <p class="friend-card__no-img">No picture</p>
+                {% endif %}
+
+                <div class="friend-card__body">
+                    <p class="friend-card__nickname">Nickname: {{ f.nickname }}</p>
+                    <p class="friend-card__detail">Creature: {{ f.creature.name }}</p>
+                    <p class="friend-card__detail">Age: {{ f.age }}</p>
+                    <p class="friend-card__detail">Country: {{ f.country }}</p>
+                    <p class="friend-card__detail">Talent: {{ f.talent }}</p>
+                    <p class="friend-card__detail">Hobby: {{ f.hobby }}</p>
+                    <p class="friend-card__detail">Personality: {{ f.personality }}</p>
+                    <p class="friend-card__detail">Loves: {{ f.loves }}</p>
+
+                    <div class="friend-card__actions">
+                        <a href="{% url 'update_friend' f.pk %}" class="card-btn card-btn--update">Update</a>
+                        <a href="{% url 'delete_friend' f.pk %}" class="card-btn card-btn--delete">Delete</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-box">
+                <p class="empty-box__text">No friends</p>
+                <a href="{% url 'create_friend' %}" class="btn btn--primary">Add first one</a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

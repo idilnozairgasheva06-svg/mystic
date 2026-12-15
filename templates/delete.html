@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Deleting</title>
+</head>
+<body class="page page--narrow">
+    <form action="" method="post" class="delete-box">
+        {% csrf_token %}
+        <p class="delete-box__text">You really want to delete friend {{ f.nickname }}?</p>
+        <button type="submit" class="btn btn--danger btn--full">delete</button>
+    </form>
+    <a href="{% url 'all_friends' %}" class="cancel-link">Cancel</a>
+</body>
+</html>

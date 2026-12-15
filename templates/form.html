@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{{ nickname }}</title>
+</head>
+<body class="page page--narrow">
+    <div class="page-header">
+        <h1 class="page-title">{{ nickname }}</h1>
+    </div>
+
+    <form action="" method="post" enctype="multipart/form-data" class="friend-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="creature" class="form-label">Creature</label>
+            <select name="creature_id" id="creature" class="form-select">
+                <option value="">-- Choose creature --</option>
+                {% for creature in creature %}
+                    <option value="{{ creature.pk }}" {% if creature.pk == friend.creature.pk %}selected{% endif %}>{{ creature.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="nickname" class="form-label">Nickname</label>
+            <input type="text" name="nickname" value="{{ friend.nickname|default:'' }}" id="nickname" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="age" class="form-label">Age</label>
+            <input type="number" name="age" min="0" value="{{ friend.age|default:1 }}" id="age" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="country" value="{{ friend.country|default:'' }}" id="country" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="hobby" class="form-label">Hobby</label>
+            <input type="text" name="hobby" value="{{ friend.hobby|default:'' }}" id="hobby" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="talent" class="form-label">Talent</label>
+            <input type="text" name="talent" value="{{ friend.talent|default:'' }}" id="talent" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="loves" class="form-label">Loves</label>
+            <input type="text" name="loves" value="{{ friend.loves|default:'' }}" id="loves" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="personality" class="form-label">Personality</label>
+            <input type="text" name="personality" value="{{ friend.personality|default:'' }}" id="personality" class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="picture" class="form-label">Picture</label>
+            <input type="file" name="picture" id="picture" class="form-file">
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">Save</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,325 @@
+:root {
+    --bg: #f8f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f1ecf9;
+    --text: #1f1b29;
+    --text-muted: #665e77;
+    --border: #e3dcf0;
+    --accent: #6d28d9;
+    --accent-hover: #5b21b6;
+    --accent-text: #ffffff;
+    --danger: #be123c;
+    --danger-bg: #fff1f2;
+    --radius-sm: 8px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(31, 27, 41, 0.05), 0 8px 22px rgba(109, 40, 217, 0.06);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 1060px;
+    padding: 2.25rem 1.25rem 3.5rem;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* Narrow centered layout for Form & Delete pages */
+body:not(:has(> h1)) {
+    max-width: 520px;
+}
+
+h1 {
+    margin: 0 0 1.35rem;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Search bar & top "Add new friend" button on List page */
+body > div:first-of-type:has(form[method="get"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+form[method="get"] {
+    display: flex;
+    flex: 1 1 280px;
+    max-width: 440px;
+    gap: 0.5rem;
+}
+
+form[method="get"] input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+/* Top Add Friend link (if uncommented outside or inside top div) */
+body > a[href*="create_friend"] {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body > a[href*="create_friend"]:hover {
+    background: var(--accent-hover);
+    text-decoration: none;
+}
+
+/* Creature cards layout on List page */
+body:has(> h1) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+}
+
+body:has(> h1) > div:first-of-type,
+body:has(> h1) > h1,
+body:has(> h1) > p,
+body:has(> h1) > a[href*="create_friend"] {
+    grid-column: 1 / -1;
+}
+
+body:has(> h1) > a[href*="create_friend"] {
+    justify-self: start;
+}
+
+/* Individual Friend Card */
+body > div:has(> div > p) {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Friend image */
+body > div:has(> div > p) > img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-soft);
+}
+
+/* "No picture" placeholder */
+body > div:has(> div > p) > p {
+    width: 100%;
+    height: 250px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Card text body */
+body > div:has(> div > p) > div {
+    padding: 1.05rem 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+body > div:has(> div > p) > div p {
+    margin: 0;
+    padding: 0.25rem 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--surface-soft);
+}
+
+/* Nickname highlight (first <p>) */
+body > div:has(> div > p) > div p:first-child {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    padding-top: 0;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+body > div:has(> div > p) > div p:last-of-type {
+    border-bottom: 0;
+    margin-bottom: 0.85rem;
+}
+
+/* Update & Delete buttons on Card */
+body > div:has(> div > p) > div a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 0.45rem;
+    margin-top: auto;
+}
+
+body > div:has(> div > p) > div a[href*="update_friend"] {
+    background: var(--surface-soft);
+    color: var(--accent);
+    border: 1px solid var(--border);
+}
+
+body > div:has(> div > p) > div a[href*="update_friend"]:hover {
+    background: var(--border);
+}
+
+body > div:has(> div > p) > div a[href*="delete_friend"] {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--border);
+}
+
+body > div:has(> div > p) > div a[href*="delete_friend"]:hover {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+}
+
+/* Create / Update Form & Delete Confirmation Panel */
+form[method="post"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.65rem;
+    box-shadow: var(--shadow);
+}
+
+form[method="post"] br {
+    display: none;
+}
+
+form[method="post"] label {
+    display: block;
+    margin-top: 0.95rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+form[method="post"] label:first-of-type {
+    margin-top: 0;
+}
+
+form[method="post"] input[type="text"],
+form[method="post"] input[type="number"],
+form[method="post"] select {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+form[method="post"] input[type="file"] {
+    width: 100%;
+    padding: 0.45rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+form[method="post"] input:focus,
+form[method="post"] select:focus,
+form[method="get"] input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Buttons */
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--accent-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background: var(--accent-hover);
+}
+
+form[method="post"] button[type="submit"] {
+    margin-top: 1.25rem;
+    width: 100%;
+}
+
+/* Delete confirmation page overrides */
+form[method="post"]:not([enctype]) p {
+    margin: 0 0 1.15rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+form[method="post"]:not([enctype]) button[type="submit"] {
+    margin-top: 0;
+    background: var(--danger);
+}
+
+form[method="post"]:not([enctype]) button[type="submit"]:hover {
+    opacity: 0.92;
+}
+
+body > a[href*="all_friends"] {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
